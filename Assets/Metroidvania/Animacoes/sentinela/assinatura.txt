@@ -1,0 +1,1 @@
+v1|atacar,2,37,26,15,13,12,False,1|dano,2,31,26,15,13,12,False,1|morrer,4,31,26,15,13,8,False,1|parado,4,31,26,15,13,6,True,1|preparar,3,35,26,15,13,8,False,1|recuperar,2,31,26,15,13,8,False,1|tonto,4,31,26,15,13,8,True,1

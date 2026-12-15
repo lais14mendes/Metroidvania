@@ -1,0 +1,1 @@
+v1|andar,8,46,67,16,4,10,True,1|atacar,2,69,53,14,4,12,False,1|dano,2,40,66,19,4,10,False,1|morrer,5,84,68,31,6,8,False,1|parado,4,30,64,8,4,5,True,1|preparar,2,54,54,30,4,8,False,1|recuperar,2,63,56,13,4,6,False,1|tonto,4,38,66,10,15,8,True,1

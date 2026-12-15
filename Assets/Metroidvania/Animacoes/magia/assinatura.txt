@@ -1,0 +1,1 @@
+v1|choque,10,200,200,100,100,14,False,2|circulo,8,208,64,104,32,10,True,2|corte,6,112,148,56,74,16,True,2|esfera,4,104,104,52,52,14,True,2|impacto,5,128,128,64,64,20,False,2|nascer,4,96,140,48,70,22,False,2|teleporte,7,96,220,48,0,16,False,2

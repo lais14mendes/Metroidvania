@@ -1,0 +1,1 @@
+v1|abrir,4,126,89,63,54,8,False,1|falar,4,126,101,63,66,8,True,1|fechar,3,124,89,62,54,8,False,1|olhar,6,130,101,58,62,6,True,1|olharFalar,4,124,97,58,66,8,True,1|parado,6,129,97,65,58,6,True,1|poder,4,166,107,80,58,8,True,1

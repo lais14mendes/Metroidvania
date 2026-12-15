@@ -1,0 +1,357 @@
+﻿using UnityEngine;
+
+// =====================================================================
+//  CATÁLOGO DO CENÁRIO (arquivo GERADO pelo script de arte: não edite)
+//  Peças: nome do PNG em Resources/Cenario, nº de quadros, fps, pivô
+//  (pixels, a partir do canto de baixo/esquerda) e bordas 9-slice
+//  (esquerda, baixo, direita, cima).
+//  Cores: a cor que o bloco tem no construtor da fase -> qual material
+//  (ou qual topo: grama, musgo, ferrugem, mármore) ele recebe.
+// =====================================================================
+public static class CatalogoCenario
+{
+    public const int PPU = 32;
+    public const int MARGEM = 8;
+    public const int TOPO_FORA = 6, TOPO_DENTRO = 12;
+    public const int PONTA_FORA = 3, PONTA_DENTRO = 9, PONTA_DESCE = 8;
+    public const int CIMA_FORA = 2, CIMA_DENTRO = 6;
+    public const int BAIXO_DENTRO = 6, BAIXO_FORA = 4;
+    public const int LADO = 6;
+    public const int DIST_MAX = 128, CELULA = 4;
+    public const float ESCURO_MAX = 0.24f;
+    // altura (no mundo) da base de cada faixa do fundo
+    public const float Y_LONGE = -4f, Y_PERTO = -2.5f, Y_NEVOA = -1.6f, Y_NUVENS = 4.2f;
+    public const float FATOR_NUVENS = 0.92f;
+
+    public struct Peca
+    {
+        public readonly string nome;
+        public readonly int quadros;
+        public readonly float fps;
+        public readonly int pivoX, pivoY, bordaE, bordaB, bordaD, bordaC;
+
+        public Peca(string nome, int quadros, float fps, int pivoX, int pivoY, int bordaE, int bordaB, int bordaD, int bordaC)
+        {
+            this.nome = nome;
+            this.quadros = quadros;
+            this.fps = fps;
+            this.pivoX = pivoX;
+            this.pivoY = pivoY;
+            this.bordaE = bordaE;
+            this.bordaB = bordaB;
+            this.bordaD = bordaD;
+            this.bordaC = bordaC;
+        }
+    }
+
+    public struct CorMaterial
+    {
+        public readonly int tema;
+        public readonly Color cor;
+        public readonly string nome;
+        public readonly bool topo;
+
+        public CorMaterial(int tema, Color cor, string nome, bool topo)
+        {
+            this.tema = tema;
+            this.cor = cor;
+            this.nome = nome;
+            this.topo = topo;
+        }
+    }
+
+    public static readonly Peca[] Pecas = new Peca[]
+    {
+        new Peca("agua5", 4, 4f, 32, 20, 0, 0, 0, 0),
+        new Peca("alicerce5_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("alicerce5_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("alicerce5_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("alicerce5_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("alicerce5_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("andon5", 3, 5f, 20, 0, 0, 0, 0, 0),
+        new Peca("arcoArena6", 1, 0f, 144, 0, 0, 0, 0, 0),
+        new Peca("arena4_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("arena4_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("arena4_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("arena4_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("arena4_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("arenaFundo", 1, 0f, 448, 240, 0, 0, 0, 0),
+        new Peca("arvore1", 1, 0f, 54, 0, 0, 0, 0, 0),
+        new Peca("arvore2", 1, 0f, 64, 0, 0, 0, 0, 0),
+        new Peca("arvore3", 1, 0f, 73, 0, 0, 0, 0, 0),
+        new Peca("arvoreNeve1", 1, 0f, 47, 0, 0, 0, 0, 0),
+        new Peca("arvoreNeve2", 1, 0f, 63, 0, 0, 0, 0, 0),
+        new Peca("arvoreNeve3", 1, 0f, 80, 0, 0, 0, 0, 0),
+        new Peca("arvoreSeca6", 1, 0f, 72, 0, 0, 0, 0, 0),
+        new Peca("bambus5", 1, 0f, 28, 0, 0, 0, 0, 0),
+        new Peca("barreiraCampo", 4, 12f, 16, 16, 0, 0, 0, 0),
+        new Peca("barreiraNucleo", 4, 14f, 6, 16, 0, 0, 0, 0),
+        new Peca("bonsai5", 1, 0f, 28, 0, 0, 0, 0, 0),
+        new Peca("bordo5", 1, 0f, 88, 0, 0, 0, 0, 0),
+        new Peca("botas", 1, 0f, 12, 12, 0, 0, 0, 0),
+        new Peca("cercaBambu5", 1, 0f, 32, 0, 0, 0, 0, 0),
+        new Peca("ceu1", 1, 0f, 8, 320, 0, 0, 0, 0),
+        new Peca("ceu2", 1, 0f, 8, 320, 0, 0, 0, 0),
+        new Peca("ceu3", 1, 0f, 8, 320, 0, 0, 0, 0),
+        new Peca("ceu4", 1, 0f, 8, 320, 0, 0, 0, 0),
+        new Peca("ceu5", 1, 0f, 8, 320, 0, 0, 0, 0),
+        new Peca("ceu6", 1, 0f, 8, 320, 0, 0, 0, 0),
+        new Peca("chama", 6, 10f, 10, 2, 0, 0, 0, 0),
+        new Peca("chao2_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("chao2_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("chao2_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("chao2_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("chao2_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("chao3_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("chao3_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("chao3_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("chao3_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("chao3_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("chao4_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("chao4_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("chao4_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("chao4_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("chao4_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("chochin5", 3, 2f, 18, 64, 0, 0, 0, 0),
+        new Peca("coluna2", 1, 0f, 16, 0, 0, 16, 0, 24),
+        new Peca("coluna3", 1, 0f, 20, 0, 0, 16, 0, 24),
+        new Peca("coluna4", 1, 0f, 16, 0, 0, 16, 0, 24),
+        new Peca("coluna5", 1, 0f, 12, 0, 0, 16, 0, 24),
+        new Peca("colunaQuebrada", 1, 0f, 16, 36, 0, 16, 0, 24),
+        new Peca("coracao", 1, 0f, 8, 7, 0, 0, 0, 0),
+        new Peca("encostoTrono", 1, 0f, 19, 45, 0, 0, 0, 0),
+        new Peca("espinhos", 1, 0f, 8, 5, 0, 0, 0, 0),
+        new Peca("espinhosGelo6", 1, 0f, 8, 5, 0, 0, 0, 0),
+        new Peca("estalactite6", 1, 0f, 12, 48, 0, 0, 0, 0),
+        new Peca("estandarte", 1, 0f, 22, 96, 0, 0, 0, 0),
+        new Peca("estrelas1", 3, 2f, 64, 64, 0, 0, 0, 0),
+        new Peca("estrelas2", 3, 2f, 64, 64, 0, 0, 0, 0),
+        new Peca("estrelas3", 3, 2f, 64, 64, 0, 0, 0, 0),
+        new Peca("estrelas4", 3, 2f, 64, 64, 0, 0, 0, 0),
+        new Peca("estrelas5", 3, 2f, 64, 64, 0, 0, 0, 0),
+        new Peca("estrelas6", 3, 2f, 64, 64, 0, 0, 0, 0),
+        new Peca("ferrugem3_pontaD", 1, 0f, 6, 13, 0, 0, 0, 0),
+        new Peca("ferrugem3_pontaE", 1, 0f, 6, 13, 0, 0, 0, 0),
+        new Peca("ferrugem3_topo", 1, 0f, 64, 9, 0, 0, 0, 0),
+        new Peca("fortaleza3_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("fortaleza3_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("fortaleza3_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("fortaleza3_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("fortaleza3_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("fundoCaverna6", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("gelo6_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("gelo6_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("gelo6_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("gelo6_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("gelo6_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("geloMagico6", 3, 4f, 32, 32, 4, 4, 4, 4),
+        new Peca("gema", 6, 9f, 8, 8, 0, 0, 0, 0),
+        new Peca("grama1_pontaD", 1, 0f, 6, 13, 0, 0, 0, 0),
+        new Peca("grama1_pontaE", 1, 0f, 6, 13, 0, 0, 0, 0),
+        new Peca("grama1_topo", 1, 0f, 64, 9, 0, 0, 0, 0),
+        new Peca("janela", 1, 0f, 56, 96, 0, 0, 0, 0),
+        new Peca("joiaTrono", 4, 3f, 7, 7, 0, 0, 0, 0),
+        new Peca("kakejiku5", 1, 0f, 17, 52, 0, 0, 0, 0),
+        new Peca("lanternaPedra5", 3, 4f, 22, 0, 0, 0, 0, 0),
+        new Peca("lenha", 1, 0f, 20, 0, 0, 0, 0, 0),
+        new Peca("longe1", 1, 0f, 512, 176, 0, 0, 0, 0),
+        new Peca("longe2", 1, 0f, 512, 176, 0, 0, 0, 0),
+        new Peca("longe3", 1, 0f, 512, 176, 0, 0, 0, 0),
+        new Peca("longe4", 1, 0f, 512, 176, 0, 0, 0, 0),
+        new Peca("longe5", 1, 0f, 512, 176, 0, 0, 0, 0),
+        new Peca("longe6", 1, 0f, 512, 176, 0, 0, 0, 0),
+        new Peca("lua", 1, 0f, 56, 56, 0, 0, 0, 0),
+        new Peca("luvas", 1, 0f, 12, 12, 0, 0, 0, 0),
+        new Peca("madeira5_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("madeira5_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("madeira5_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("madeira5_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("madeira5_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("makiwara5", 1, 0f, 14, 0, 0, 0, 0, 0),
+        new Peca("marmore4_pontaD", 1, 0f, 6, 13, 0, 0, 0, 0),
+        new Peca("marmore4_pontaE", 1, 0f, 6, 13, 0, 0, 0, 0),
+        new Peca("marmore4_topo", 1, 0f, 64, 9, 0, 0, 0, 0),
+        new Peca("mesaCha5", 1, 0f, 36, 0, 0, 0, 0, 0),
+        new Peca("muralha6", 1, 0f, 32, 0, 0, 0, 0, 0),
+        new Peca("musgo2_pontaD", 1, 0f, 6, 13, 0, 0, 0, 0),
+        new Peca("musgo2_pontaE", 1, 0f, 6, 13, 0, 0, 0, 0),
+        new Peca("musgo2_topo", 1, 0f, 64, 9, 0, 0, 0, 0),
+        new Peca("musgo5_pontaD", 1, 0f, 6, 13, 0, 0, 0, 0),
+        new Peca("musgo5_pontaE", 1, 0f, 6, 13, 0, 0, 0, 0),
+        new Peca("musgo5_topo", 1, 0f, 64, 9, 0, 0, 0, 0),
+        new Peca("neve6_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("neve6_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("neve6_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("neve6_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("neve6_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("neveTopo6_pontaD", 1, 0f, 6, 13, 0, 0, 0, 0),
+        new Peca("neveTopo6_pontaE", 1, 0f, 6, 13, 0, 0, 0, 0),
+        new Peca("neveTopo6_topo", 1, 0f, 64, 9, 0, 0, 0, 0),
+        new Peca("nevoa1", 1, 0f, 128, 48, 0, 0, 0, 0),
+        new Peca("nevoa2", 1, 0f, 128, 48, 0, 0, 0, 0),
+        new Peca("nevoa3", 1, 0f, 128, 48, 0, 0, 0, 0),
+        new Peca("nevoa4", 1, 0f, 128, 48, 0, 0, 0, 0),
+        new Peca("nevoa5", 1, 0f, 128, 48, 0, 0, 0, 0),
+        new Peca("nevoa6", 1, 0f, 128, 48, 0, 0, 0, 0),
+        new Peca("noren5", 3, 2f, 36, 60, 0, 0, 0, 0),
+        new Peca("nuvens1", 1, 0f, 512, 64, 0, 0, 0, 0),
+        new Peca("nuvens2", 1, 0f, 512, 64, 0, 0, 0, 0),
+        new Peca("nuvens3", 1, 0f, 512, 64, 0, 0, 0, 0),
+        new Peca("nuvens4", 1, 0f, 512, 64, 0, 0, 0, 0),
+        new Peca("nuvens5", 1, 0f, 512, 64, 0, 0, 0, 0),
+        new Peca("nuvens6", 1, 0f, 512, 64, 0, 0, 0, 0),
+        new Peca("parede2_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("parede2_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("parede2_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("parede2_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("parede2_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("parede3_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("parede3_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("parede3_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("parede3_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("parede3_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("parede4_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("parede4_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("parede4_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("parede4_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("parede4_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("parede5_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("parede5_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("parede5_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("parede5_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("parede5_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("pedra1_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("pedra1_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("pedra1_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("pedra1_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("pedra1_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("pedra2_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("pedra2_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("pedra2_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("pedra2_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("pedra2_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("pedra3_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("pedra3_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("pedra3_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("pedra3_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("pedra3_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("pedra4_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("pedra4_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("pedra4_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("pedra4_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("pedra4_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("pedra5_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("pedra5_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("pedra5_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("pedra5_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("pedra5_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("pedra6_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("pedra6_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("pedra6_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("pedra6_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("pedra6_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("pedraGrande5", 1, 0f, 32, 0, 0, 0, 0, 0),
+        new Peca("pedraMedia5", 1, 0f, 20, 0, 0, 0, 0, 0),
+        new Peca("pedraPasso5", 1, 0f, 14, 8, 0, 0, 0, 0),
+        new Peca("perto1", 1, 0f, 512, 128, 0, 0, 0, 0),
+        new Peca("perto2", 1, 0f, 512, 192, 0, 0, 0, 0),
+        new Peca("perto3", 1, 0f, 512, 192, 0, 0, 0, 0),
+        new Peca("perto4", 1, 0f, 512, 192, 0, 0, 0, 0),
+        new Peca("perto5", 1, 0f, 256, 128, 0, 0, 0, 0),
+        new Peca("perto6", 1, 0f, 512, 128, 0, 0, 0, 0),
+        new Peca("pilar5", 1, 0f, 7, 32, 0, 0, 0, 0),
+        new Peca("pilarRuina6", 1, 0f, 24, 0, 0, 0, 0, 0),
+        new Peca("pinheiroNeve6", 1, 0f, 56, 0, 0, 0, 0, 0),
+        new Peca("placa", 1, 0f, 21, 0, 0, 0, 0, 0),
+        new Peca("portaFolha5", 1, 0f, 32, 72, 0, 0, 0, 0),
+        new Peca("portaMoldura", 1, 0f, 28, 48, 0, 0, 0, 0),
+        new Peca("portaPortal", 6, 8f, 19, 42, 0, 0, 0, 0),
+        new Peca("portaVao5", 1, 0f, 32, 72, 0, 0, 0, 0),
+        new Peca("portao", 1, 0f, 16, 58, 0, 0, 0, 0),
+        new Peca("portaoReino6", 1, 0f, 144, 0, 0, 0, 0, 0),
+        new Peca("praga6", 3, 3f, 36, 0, 0, 0, 0, 0),
+        new Peca("praga6_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("praga6_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("praga6_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("praga6_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("praga6_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("rachada3_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("rachada3_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("rachada3_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("rachada3_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("rachada3_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("ranma5", 1, 0f, 32, 24, 0, 0, 0, 0),
+        new Peca("reliquia", 6, 8f, 11, 11, 0, 0, 0, 0),
+        new Peca("rocha1_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("rocha1_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("rocha1_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("rocha1_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("rocha1_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("rocha5_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("rocha5_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("rocha5_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("rocha5_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("rocha5_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("rocha6_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("rocha6_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("rocha6_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("rocha6_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("rocha6_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("rochaNeve6", 1, 0f, 40, 0, 0, 0, 0, 0),
+        new Peca("shoji5", 1, 0f, 32, 72, 0, 0, 0, 0),
+        new Peca("suporteEspada5", 1, 0f, 36, 0, 0, 0, 0, 0),
+        new Peca("suporteMadeira5", 1, 0f, 36, 0, 0, 0, 0, 0),
+        new Peca("tatame5_pontaD", 1, 0f, 6, 13, 0, 0, 0, 0),
+        new Peca("tatame5_pontaE", 1, 0f, 6, 13, 0, 0, 0, 0),
+        new Peca("tatame5_topo", 1, 0f, 64, 9, 0, 0, 0, 0),
+        new Peca("terra1_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("terra1_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("terra1_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("terra1_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("terra1_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("teto5_baixo", 1, 0f, 64, 5, 0, 0, 0, 0),
+        new Peca("teto5_cima", 1, 0f, 64, 4, 0, 0, 0, 0),
+        new Peca("teto5_corpo", 1, 0f, 128, 128, 0, 0, 0, 0),
+        new Peca("teto5_dir", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("teto5_esq", 1, 0f, 3, 64, 0, 0, 0, 0),
+        new Peca("vapor5", 4, 0f, 14, 14, 0, 0, 0, 0),
+        new Peca("viga5", 1, 0f, 32, 5, 0, 0, 0, 0),
+    };
+
+    public static readonly CorMaterial[] Cores = new CorMaterial[]
+    {
+        new CorMaterial(1, new Color(0.33f, 0.29f, 0.4f), "terra1", false),
+        new CorMaterial(1, new Color(0.25f, 0.22f, 0.31f), "rocha1", false),
+        new CorMaterial(1, new Color(0.44f, 0.38f, 0.5f), "pedra1", false),
+        new CorMaterial(1, new Color(0.36f, 0.62f, 0.42f), "grama1", true),
+        new CorMaterial(2, new Color(0.3f, 0.33f, 0.37f), "chao2", false),
+        new CorMaterial(2, new Color(0.23f, 0.26f, 0.3f), "parede2", false),
+        new CorMaterial(2, new Color(0.42f, 0.45f, 0.49f), "pedra2", false),
+        new CorMaterial(2, new Color(0.33f, 0.62f, 0.44f), "musgo2", true),
+        new CorMaterial(3, new Color(0.4f, 0.3f, 0.29f), "chao3", false),
+        new CorMaterial(3, new Color(0.27f, 0.19f, 0.2f), "parede3", false),
+        new CorMaterial(3, new Color(0.21f, 0.14f, 0.16f), "fortaleza3", false),
+        new CorMaterial(3, new Color(0.5f, 0.38f, 0.35f), "pedra3", false),
+        new CorMaterial(3, new Color(0.58f, 0.45f, 0.38f), "rachada3", false),
+        new CorMaterial(3, new Color(0.8f, 0.47f, 0.26f), "ferrugem3", true),
+        new CorMaterial(4, new Color(0.32f, 0.3f, 0.38f), "chao4", false),
+        new CorMaterial(4, new Color(0.24f, 0.22f, 0.3f), "parede4", false),
+        new CorMaterial(4, new Color(0.19f, 0.17f, 0.25f), "arena4", false),
+        new CorMaterial(4, new Color(0.45f, 0.42f, 0.52f), "pedra4", false),
+        new CorMaterial(4, new Color(0.55f, 0.62f, 0.9f), "marmore4", true),
+        new CorMaterial(5, new Color(0.55f, 0.38f, 0.24f), "madeira5", false),
+        new CorMaterial(5, new Color(0.36f, 0.25f, 0.2f), "parede5", false),
+        new CorMaterial(5, new Color(0.2f, 0.13f, 0.1f), "teto5", false),
+        new CorMaterial(5, new Color(0.3f, 0.29f, 0.33f), "alicerce5", false),
+        new CorMaterial(5, new Color(0.4f, 0.42f, 0.46f), "pedra5", false),
+        new CorMaterial(5, new Color(0.32f, 0.3f, 0.37f), "rocha5", false),
+        new CorMaterial(5, new Color(0.66f, 0.63f, 0.38f), "tatame5", true),
+        new CorMaterial(5, new Color(0.31f, 0.54f, 0.3f), "musgo5", true),
+        new CorMaterial(6, new Color(0.42f, 0.47f, 0.58f), "neve6", false),
+        new CorMaterial(6, new Color(0.26f, 0.29f, 0.38f), "rocha6", false),
+        new CorMaterial(6, new Color(0.55f, 0.75f, 0.9f), "gelo6", false),
+        new CorMaterial(6, new Color(0.48f, 0.5f, 0.56f), "pedra6", false),
+        new CorMaterial(6, new Color(0.3f, 0.18f, 0.36f), "praga6", false),
+        new CorMaterial(6, new Color(0.92f, 0.95f, 1f), "neveTopo6", true),
+    };
+}

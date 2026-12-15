@@ -1,0 +1,1 @@
+v1|acenar,4,82,128,32,5,6,True,2|andar,8,59,101,30,9,10,True,2|erguer,4,87,126,33,5,10,False,2|falar,4,56,99,29,7,6,True,2|lancar,4,144,101,61,9,14,False,2|parado,6,54,99,29,7,6,True,2

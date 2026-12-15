@@ -1,0 +1,1 @@
+v1|andar,8,56,39,28,3,10,True,1|dano,2,56,29,28,3,10,False,1|morrer,5,64,37,32,3,8,False,1|parado,6,50,34,25,3,6,True,1|tonto,4,50,41,25,3,8,True,1

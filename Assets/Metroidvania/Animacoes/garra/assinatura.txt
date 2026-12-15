@@ -1,0 +1,1 @@
+v1|aberta,4,202,118,112,63,6,True,1|fechando,8,202,115,112,62,8,False,1|rachando,5,160,74,112,44,8,False,1
