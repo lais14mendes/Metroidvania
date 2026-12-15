@@ -35,8 +35,8 @@ Baixe o arquivo `Metroidvania.zip` em **Releases**, extraia a pasta e abra `Metr
 
 ## Como abrir o projeto na Unity
 
-1. Extraia o `Projeto_Unity.zip`.
-2. No Unity Hub, clique em Add e escolha a pasta (Unity 6 ou 2022.3 LTS).
+1. Baixe este repositório (botão verde **Code > Download ZIP**) e extraia.
+2. No Unity Hub, clique em Add e escolha a pasta extraída (Unity 6 ou 2022.3 LTS).
 3. Ao abrir, clique em **Montar** quando o Unity perguntar pelas cenas (ou use o menu Metroidvania > Construir TUDO).
 4. Aperte Play.
 
